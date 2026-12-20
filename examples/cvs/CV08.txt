@@ -1,0 +1,9 @@
+CV08 | Analytics Engineer | Synthetic profile
+
+Experience
+Orbit Foods | 2023 - 2025
+- Built SQL transformations for subscription cohorts.
+- Designed A/B testing reports with guardrails for missing events.
+
+Selected project
+Reviewed data visualization choices with marketing leads.

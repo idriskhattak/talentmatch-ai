@@ -1,0 +1,9 @@
+CV06 | Web Developer | Synthetic profile
+
+Experience
+Bright Ferry | 2021 - 2025
+- Built responsive booking forms using semantic HTML and CSS.
+- Added screen reader labels and keyboard-only navigation.
+
+Selected project
+Tested error recovery with Playwright.

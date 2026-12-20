@@ -1,0 +1,9 @@
+CV04 | Product Analyst | Synthetic profile
+
+Experience
+Cloud Orchard | 2023 - 2025
+- Ran randomized controlled experiments on onboarding messages.
+- Compared conversion rates for control and treatment groups using SQL.
+
+Selected project
+Built interactive charts showing retention by signup month.

@@ -1,0 +1,9 @@
+CV03 | Reporting Analyst | Synthetic profile
+
+Experience
+Linden Retail | 2022 - 2025
+- Wrote SQL queries to track repeat purchases across stores.
+- Published Power BI reports and coached managers on data visualization.
+
+Selected project
+Used Python to reconcile refund records.

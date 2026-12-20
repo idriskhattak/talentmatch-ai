@@ -1,0 +1,9 @@
+CV01 | Backend Engineer | Synthetic profile
+
+Experience
+Parcel Forge | 2020 - 2025
+- Built REST APIs with FastAPI and Python for shipment updates.
+- Tuned PostgreSQL indexes and packaged workers with Docker.
+
+Selected project
+Added replay tests for duplicate carrier events.

@@ -1,0 +1,9 @@
+CV02 | Application Developer | Synthetic profile
+
+Experience
+Route Works | 2021 - 2025
+- Exposed shipment resources through stateless HTTP endpoints using GET and POST.
+- Optimized Postgres queries for weekly dispatch manifests.
+
+Selected project
+Used Python and pytest to validate tracking numbers.

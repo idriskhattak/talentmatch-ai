@@ -1,0 +1,9 @@
+CV09 | Full Stack Developer | Synthetic profile
+
+Experience
+River Cart | 2020 - 2025
+- Connected React order screens to REST APIs built with FastAPI.
+- Migrated JavaScript forms to TypeScript and added schema checks.
+
+Selected project
+Created Docker builds for preview environments.

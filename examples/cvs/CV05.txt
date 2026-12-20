@@ -1,0 +1,9 @@
+CV05 | UI Engineer | Synthetic profile
+
+Experience
+Canvas Market | 2020 - 2025
+- Implemented React components in TypeScript for a checkout redesign.
+- Improved accessibility with keyboard navigation and CSS focus styles.
+
+Selected project
+Wrote Jest tests for quantity controls.

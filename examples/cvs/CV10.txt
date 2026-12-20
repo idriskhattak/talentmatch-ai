@@ -1,0 +1,9 @@
+CV10 | Quality Engineer | Synthetic profile
+
+Experience
+Ember Desk | 2021 - 2025
+- Tested desktop releases with Java and Selenium.
+- Documented browser compatibility issues and triaged failed builds.
+
+Selected project
+No production experience with Python. Currently studying test design.

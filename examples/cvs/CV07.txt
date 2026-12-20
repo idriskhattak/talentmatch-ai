@@ -1,0 +1,9 @@
+CV07 | Platform Engineer | Synthetic profile
+
+Experience
+Copper Yard | 2022 - 2025
+- Maintained Docker images for a fleet of queue consumers.
+- Automated service health checks with Python and Bash.
+
+Selected project
+Rehearsed PostgreSQL backups in a staging cluster.

@@ -1,0 +1,11 @@
+{
+  "title": "Frontend Engineer",
+  "description": "Develop accessible checkout workflows and test shared UI components.",
+  "requirements": [
+    "React",
+    "TypeScript",
+    "CSS",
+    "accessibility",
+    "Jest"
+  ]
+}
