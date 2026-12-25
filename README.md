@@ -1,7 +1,8 @@
 ﻿# TalentMatch AI
 
 TalentMatch AI helps reviewers trace job-related skill mentions back to the CV.
-Phase 1 provides a deterministic keyword baseline for future semantic comparisons.
+Phase 1 provides a deterministic keyword baseline. Phase 2 adds optional semantic
+retrieval beside the original results.
 Use synthetic data only. Coverage measures vocabulary overlap. It cannot establish
 experience, proficiency or suitability and must never drive automatic hiring decisions.
 
@@ -10,7 +11,7 @@ experience, proficiency or suitability and must never drive automatic hiring dec
 Use Python 3.10+ and run from the repository root. In Windows PowerShell use
 
 ```powershell
-py -3.14 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\talentmatch.exe examples/cvs/CV02.txt examples/jobs/backend.json
 .\.venv\Scripts\python.exe -m pytest -q
@@ -27,7 +28,39 @@ python -m pytest -q
 ```
 
 The equivalent module command is `python -m talentmatch.cli CV_PATH JOB_PATH`.
-No API keys, environment settings, database or remote services are required.
+Keyword mode requires no API keys, database or remote services.
+
+## Phase 2 comparison
+
+In the project environment, install the optional dependencies and run a comparison.
+On Windows use these PowerShell commands from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,semantic]"
+.\.venv\Scripts\talentmatch.exe examples/cvs/CV02.txt examples/jobs/backend.json --compare
+.\.venv\Scripts\python.exe -m pytest -q tests/test_pipeline.py tests/test_semantic.py tests/minilm_integration.py
+```
+
+On an activated Linux or macOS environment use `python -m pip install -e ".[dev,semantic]"`
+and append `--compare` to the quick start command. The first comparison downloads
+the pinned sentence-transformers/all-MiniLM-L6-v2 weights from Hugging Face if
+needed. CV encoding runs locally on CPU. Use `--compare --offline` with cached
+weights. The explicit integration test requires cached weights. Regular pytest
+uses a small deterministic stand-in to test retrieval without model dependencies.
+
+`src/talentmatch/semantic.py` splits extracted text at line and sentence boundaries,
+keeping original character offsets and skipping common standalone section headings.
+It encodes skills and passages together as
+unit-length vectors. Their dot product gives cosine similarity from -1 to 1.
+Each skill gets the highest-scoring passage, with ties resolved in document order.
+Keyword status appears alongside the score so reviewers can inspect disagreements.
+
+Even an unrelated document has a closest passage. Use `--min-similarity 0.4` with
+`--compare` to hide weaker results. This example filter has no validation as a
+decision threshold. Scores measure textual relatedness, never a probability of
+skill or a percentage of job fit. They leave keyword coverage unchanged.
+Headers and negations can surface, line breaks can split context and the model
+can truncate long passages. Review the full synthetic CV before interpreting a hit.
 
 ## Inputs and output
 
@@ -81,8 +114,14 @@ weight. This simple rule makes results reproducible and easy to audit.
 | CV06 / frontend | Keyboard navigation and screen reader labels suggest accessibility work. |
 | CV10 / backend | A denial of production experience still triggers a Python hit. |
 
-These cases illustrate behavior, without establishing accuracy. PDF columns can
-disrupt reading order. Scans need OCR. Punctuation, hyphenation, ambiguous terms,
-negation and synonyms can cause errors. Before comparing future semantic methods,
-annotate synthetic evidence spans and distinguish positive mentions, negations
-and uncertain cases. Evaluate precision and recall on held-out examples.
+PDF columns can disrupt reading order. Scans need OCR. Punctuation, hyphenation,
+ambiguous terms, negation and synonyms can cause errors.
+
+### Human review worksheet
+
+`examples/review.csv` has 150 unlabeled rows, one per CV, job and skill.
+Before viewing model outputs, read each synthetic CV and label textual evidence
+as supported, negated, unclear or absent. Copy an exact excerpt when available.
+Document disagreements in notes. A supported label describes what the text
+claims. It cannot verify proficiency. Keep separate CVs for tuning and evaluation
+and report precision and recall only after independent review.
